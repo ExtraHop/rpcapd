@@ -57,7 +57,7 @@ extern struct activehosts *activeHosts;
 
 	See the documentation of pcap_remoteact_accept() and pcap_remoteact_cleanup() for more details.
 */
-SOCKET sockmain;
+static SOCKET sockmain;
 
 
 //! String identifier to be used in the pcap_findalldevs_ex()
@@ -367,7 +367,7 @@ pcap_if_t *dev;		// Previous device into the pcap_if_t chain
 		hints.ai_family = PF_UNSPEC;
 		hints.ai_socktype = SOCK_STREAM;
 
-		if ( (port == NULL) || (port[0] == 0) )
+		if (port[0] == 0)
 		{
 			// the user chose not to specify the port
 			if (sock_initaddress(host, RPCAP_DEFAULT_NETPORT, &hints, &addrinfo, errbuf, PCAP_ERRBUF_SIZE) == -1)

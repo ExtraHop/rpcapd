@@ -33,7 +33,7 @@
  */
 
 #ifndef lint
-static const char rcsid[] _U_ =
+static const char rcsid[] __attribute__((unused)) =
     "@(#) $Header: /tcpdump/master/libpcap/inet.c,v 1.75.2.4 2008-04-20 18:19:24 guy Exp $ (LBL)";
 #endif
 
@@ -73,7 +73,9 @@ struct rtentry;		/* declarations in <net/if.h> */
 #ifdef HAVE_LIMITS_H
 #include <limits.h>
 #else
+#ifndef INT_MAX
 #define INT_MAX		2147483647
+#endif
 #endif
 
 #include "pcap-int.h"
@@ -602,8 +604,7 @@ pcap_freealldevs(pcap_if_t *alldevs)
  * lowest unit number is preferred; loopback is ignored.
  */
 char *
-pcap_lookupdev(errbuf)
-	register char *errbuf;
+pcap_lookupdev(register char *errbuf)
 {
 	pcap_if_t *alldevs;
 /* for old BSD systems, including bsdi3 */
@@ -644,10 +645,7 @@ pcap_lookupdev(errbuf)
 }
 
 int
-pcap_lookupnet(device, netp, maskp, errbuf)
-	register const char *device;
-	register bpf_u_int32 *netp, *maskp;
-	register char *errbuf;
+pcap_lookupnet(register const char *device, register bpf_u_int32 *netp, register bpf_u_int32 *maskp, register char *errbuf)
 {
 	register int fd;
 	register struct sockaddr_in *sin4;
@@ -735,8 +733,7 @@ pcap_lookupnet(device, netp, maskp, errbuf)
  * lowest unit number is preferred; loopback is ignored.
  */
 char *
-pcap_lookupdev(errbuf)
-	register char *errbuf;
+pcap_lookupdev(register char *errbuf)
 {
 	DWORD dwVersion;
 	DWORD dwWindowsMajorVersion;
@@ -817,10 +814,7 @@ pcap_lookupdev(errbuf)
 
 
 int
-pcap_lookupnet(device, netp, maskp, errbuf)
-	register const char *device;
-	register bpf_u_int32 *netp, *maskp;
-	register char *errbuf;
+pcap_lookupnet(register const char *device, register bpf_u_int32 *netp, register bpf_u_int32 *maskp, register char *errbuf)
 {
 	/* 
 	 * We need only the first IPv4 address, so we must scan the array returned by PacketGetNetInfo()
